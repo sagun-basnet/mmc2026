@@ -122,3 +122,33 @@ export const postUser = (req, res) => {
     console.log(err);
   }
 };
+
+export const updateProfile = (req, res) => {
+  try {
+    // console.log(req.file);
+
+    // const file = req.file; for single file
+    const file = req.files;
+    const { id } = req.params;
+
+    const path = `/images/${file.filename}`;
+
+    // const q = `update user set profile=? where id=?`;
+    const q = `insert into user(image, user_id) values(?,?)`;
+
+    db.query(q, [path, id], (err, result) => {
+      if (err) {
+        return res.send({
+          messsage: "Error while executing query",
+          error: err,
+        });
+      }
+      return res.send({
+        message: "User edited successfully",
+        data: result,
+      });
+    });
+  } catch (err) {
+    console.log(err);
+  }
+};
