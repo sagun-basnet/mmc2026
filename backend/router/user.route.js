@@ -17,6 +17,6 @@ route.get("/get-single-user/:id", isAuth, isAdmin, getSingleUser);
 route.post("/post-user", isAuth, isSuperAdmin, postUser);
 route.delete("/delete-user/:id", deleteUser);
 route.put("/edit-user/:id", editUser);
-route.put("/edit-profile/:id", upload.array("image", 10), updateProfile);
+route.put("/edit-profile/:id", upload.array("image", 5), updateProfile);
 
 export default route;

@@ -124,31 +124,25 @@ export const postUser = (req, res) => {
 };
 
 export const updateProfile = (req, res) => {
-  try {
-    // console.log(req.file);
+  // const {name, address} = req.body
+  const { id } = req.params;
+  console.log(req.files);
 
-    // const file = req.file; for single file
-    const file = req.files;
-    const { id } = req.params;
+  // const images = req.files;
 
-    const path = `/images/${file.filename}`;
+  // const filepath = `/images/${image.filename}`;
 
-    // const q = `update user set profile=? where id=?`;
-    const q = `insert into user(image, user_id) values(?,?)`;
+  // const q = "update user set profile = ? where id = ?";
 
-    db.query(q, [path, id], (err, result) => {
-      if (err) {
-        return res.send({
-          messsage: "Error while executing query",
-          error: err,
-        });
-      }
-      return res.send({
-        message: "User edited successfully",
-        data: result,
-      });
-    });
-  } catch (err) {
-    console.log(err);
-  }
+  // db.query(q, [filepath, id], (err, result) => {
+  //   if (err) {
+  //     return res.send({
+  //       messsage: "Error while executing query",
+  //       error: err,
+  //     });
+  //   }
+  //   return res.send({
+  //     message: "User's profile updated",
+  //   });
+  // });
 };
