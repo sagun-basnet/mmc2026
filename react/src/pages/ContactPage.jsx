@@ -1,9 +1,29 @@
-import React from 'react'
+import axios from "axios";
+import React, { useEffect, useState } from "react";
 
 const ContactPage = () => {
-  return (
-    <div>ContactPage</div>
-  )
-}
+  const [data, setData] = useState([]);
+  const fetchData = async () => {
+    await axios
+      .get("http://localhost:5555/api/get-user")
+      .then((res) => {
+        console.log(res);
+        setData(res.data.data);
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
 
-export default ContactPage
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  return (
+    <>
+      <img src={`http://localhost:5555${data[2]?.profile}`} alt="image" />
+    </>
+  );
+};
+
+export default ContactPage;

@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
 import Button from "../Button";
+import { useContext } from "react";
+import { AuthContext } from "../../context/AuthContext";
 
 const Navbar = () => {
+  const { currentUser } = useContext(AuthContext);
   // console.log(a);
 
   return (
@@ -27,15 +30,18 @@ const Navbar = () => {
         </Link>
       </ul>
 
-      <div className="flex gap-2">
-        <Link to="/login">
-          <Button text={"Login"} color={"blue"} />
-        </Link>
-        <Link to="/register">
-          <Button text={"Register"} color={"red"} />
-        </Link>
-        {/* <Button text={"Register"} color={"yellow"} /> */}
-      </div>
+      {currentUser ? (
+        <h1>{currentUser?.name}</h1>
+      ) : (
+        <div className="flex gap-2">
+          <Link to="/login">
+            <Button text={"Login"} color={"blue"} />
+          </Link>
+          <Link to="/register">
+            <Button text={"Register"} color={"red"} />
+          </Link>
+        </div>
+      )}
     </nav>
   );
 };

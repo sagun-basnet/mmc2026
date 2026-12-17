@@ -32,6 +32,7 @@ const SinglePage = () => {
 
   return (
     <div className="flex flex-col justify-center items-center">
+      <input type="text" value={value.title} />
       <h1 className="text-6xl font-extrabold ">
         <span className="text-red-500">TITLE:</span> {value.title}
       </h1>

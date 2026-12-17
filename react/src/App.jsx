@@ -9,6 +9,8 @@ import NotFound from "./pages/NotFound";
 import HomeLayout from "./layout/HomeLayout";
 import FetchAPI from "./pages/FetchAPI";
 import SinglePage from "./pages/SinglePage";
+import AddProduct from "./components/form/AddProduct";
+import ProductTable from "./pages/ProductTable";
 
 const App = () => {
   const route = createBrowserRouter([
@@ -57,8 +59,16 @@ const App = () => {
       element: <LoginPage />,
     },
     {
+      path: "/products",
+      element: <ProductTable />,
+    },
+    {
       path: "/api",
       element: <FetchAPI />,
+    },
+    {
+      path: "/add-product",
+      element: <AddProduct />,
     },
     {
       path: "/products/:id",

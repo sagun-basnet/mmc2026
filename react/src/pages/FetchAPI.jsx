@@ -25,13 +25,13 @@ const FetchAPI = () => {
     <div className="grid grid-cols-4 gap-2">
       {data.map((item, index) => {
         return (
-          <Link to={`/products/${item.id}`}>
+          <Link key={index} to={`/products/${item.id}`}>
             <FaHome />
             <div className="p-2 border-2 w-[20rem] h-[15rem]">
               <h1 className="font-bold text-3xl text-center">{item.title}</h1>
               <p className="text-justify">{item.body.slice(0, 90)}...</p>
             </div>
-            <IoMdContact/>
+            <IoMdContact />
           </Link>
         );
       })}

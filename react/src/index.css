@@ -14,7 +14,8 @@
 button {
   @apply p-2 px-4 rounded-md cursor-pointer;
 }
-input {
+input,
+textarea {
   @apply border-2 rounded-md p-2 w-full;
 }
 
